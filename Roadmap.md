@@ -4,6 +4,15 @@ Working backlog, not commitments.
 
 Implementation status is grounded in the SupportToolkit source repository and tests. Discovery and architectural findings are tracked in these notes.
 
+## Added December 8, 2026
+
+See [[Documentation Checkpoint - 2026-12-08]].
+
+- [x] Documentation checkpoint for `v0.5.0` to `v0.6.2`.
+- [x] Endpoint availability monitoring considered and rejected as a module (needs a resident deployment model). See [[Architecture and Decisions]].
+- [ ] Add `v0.6.0`, `v0.6.1` and `v0.6.2` rows to the source README's release history (code-owner action).
+- [ ] Delete the merged branches `feature/config-format-version` and `feature/usage-history` (owner's decision).
+
 ## Added November 26, 2026
 
 See [[Development Journal - 2026-11-26]] and [[Architecture and Decisions]] (November 25).
@@ -12,10 +21,10 @@ See [[Development Journal - 2026-11-26]] and [[Architecture and Decisions]] (Nov
 - [x] Zammad ticketing provider (branch `feature/zammad-provider`, lab-validated). Measure: 3 files outside the provider's folder.
 - [x] Bulk delete follows the profile's `ticketing` system; each system declares its deletion rules; Zendesk unchanged.
 - [x] Bulk delete on Zammad with a separate deletion token, exact-match search and ticket numbers (lab-validated).
-- [ ] Merge `feature/zammad-provider` into `main` (owner's decision).
+- [x] Merge `feature/zammad-provider` into `main` (owner's decision). Merged November 27 (`f425af4`), released in `v0.6.0`.
 - [x] The usage report follows the profile's `backup` and `commercial` settings, so the review and the usage report read the same backup data; Duplicati usage (storage per customer) and Dolibarr billing lines as lab sources. Production behaviour unchanged (lab-validated November 27). Supersedes the deferred Dolibarr usage item below. See [[Development Journal - 2026-11-27]].
 - [x] Bulk delete: search by ticket number, and a link to each ticket in its system, for every ticketing system (validated in the lab and against production Zendesk).
-- [ ] Merge into `main` and release, so other operators get the bulk delete features (owner's decision).
+- [x] Merge into `main` and release, so other operators get the bulk delete features (owner's decision). Released in `v0.6.0`.
 - [ ] Decide how the lab stands in for the production backup system's usage reads (second system only, or also a stand-in that answers like it).
 - [ ] Investigate the usage report's storage-conversion discrepancy seen during a demo (parked, separate from the lab).
 - [ ] Zammad ticket text in the bulk-delete preview (one extra call per ticket; left out for now).
@@ -37,8 +46,8 @@ Direction and reasons: [[Strategy Checkpoint - 2026-11-20]].
 - [ ] Dolibarr behind the usage report's billing source (deferred by decision; the usage report compares billing with Acronis storage).
 - [ ] Provider-neutral wording in the monitoring-scope report ("Acronis tenants", "Entitled BC customers").
 - [ ] Fleet + osquery compliance provider. **Deferred (decided November 20):** compliance exists only on the unfinished `feature/compliance-investigation` branch, built directly on Microsoft Graph interfaces with no provider-neutral seam. Fleet waits until that module is reworked to the shape of the other seams (selection, composition registry, provider-owned settings).
-- [ ] Record `v0.4.1` in a documentation checkpoint (usage report, architecture refactor with `Composition/` and `Domain/`); these notes stop at `v0.4.0`. It should now cover `v0.5.0` as well.
-- [ ] Refresh the "Current architecture" tree in [[Architecture and Decisions]], which still shows `v0.4.0`. It should now show `v0.5.0`.
+- [ ] Record `v0.4.1` in a documentation checkpoint (usage report, architecture refactor with `Composition/` and `Domain/`); these notes stop at `v0.4.0`. It should now cover `v0.5.0` as well. Partly done: [[Documentation Checkpoint - 2026-12-08]] covers `v0.5.0` to `v0.6.2`; `v0.4.1` is covered by its README release row only.
+- [x] Refresh the "Current architecture" tree in [[Architecture and Decisions]], which still shows `v0.4.0`. Refreshed December 8 to `v0.6.2`.
 - [ ] Stamp the version from the release tag into the exe, and show it in the web UI and `--help`. (After `v0.5.0`, an old exe was mistaken for a regression in the usage report, because the exe does not show its version.)
 - [ ] A clear "LAB" marker in the console and web UI when the `lab` profile is active (proposed, not decided).
 - [ ] Add the usage-report readability change to the `v0.5.0` row of the source README's Release history (missing from the release notes).

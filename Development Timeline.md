@@ -93,6 +93,10 @@ Related: [[Modules/BackupAggregator]], [[Strategy Checkpoint - 2026-10-20]].
 - November 23: `feature/linux-dev` merged into `main` (`820f5fa`); **`v0.5.0` released** (Windows x64 prerelease), including the usage-report readability change (comparison in the Acronis portal's GB). Day-to-day development moves to the local Windows machine; the Codespace is used for the lab only. The lab also runs on the local Windows machine in WSL, with start and stop scripts.
 - November 25–26: on `feature/zammad-provider`, Zammad replaces osTicket in the lab; Zammad ticketing provider; bulk delete renamed and made to follow the profile's ticketing system, with each system declaring its deletion rules; bulk delete on Zammad with a separate deletion token. Decision: modules follow the profile's capability selection, with access kept apart per purpose. See [[Development Journal - 2026-11-26]].
 - November 26–27: bulk delete gains ticket-number search and per-ticket links for every system (validated in the lab and against production Zendesk); the usage report follows the profile's backup and commercial systems, with Duplicati and Dolibarr as lab sources. See [[Development Journal - 2026-11-27]].
+- November 27: `feature/zammad-provider` merged into `main` (`f425af4`); **`v0.6.0` released**, with Acronis storage shown as the portal shows it. **`v0.6.1` released** the same day, attaching an Intune Win32 package to each release.
+- November 30 – December 1: usage history read from temporary Acronis usage reports, through a separate write transport limited to reports it created itself; on-demand lookups from the usage report page. A failed Intune removal is now reported as a failure. Understanding gate added to the source `CLAUDE.md`.
+- December 3: settings file versioning and settings import from the web UI's Profile page; `feature/usage-history` merged (`73b35b0`); **`v0.6.2` released**. See [[Documentation Checkpoint - 2026-12-08]].
+- December 8: endpoint availability monitoring considered and rejected as a module. See [[Architecture and Decisions]].
 
 ## Release dates
 
@@ -107,3 +111,6 @@ Related: [[Modules/BackupAggregator]], [[Strategy Checkpoint - 2026-10-20]].
 | `v0.3.0` | 2026-10-27 |
 | `v0.4.0` | 2026-11-03 |
 | `v0.5.0` | 2026-11-23 |
+| `v0.6.0` | 2026-11-27 |
+| `v0.6.1` | 2026-11-27 |
+| `v0.6.2` | 2026-12-03 |

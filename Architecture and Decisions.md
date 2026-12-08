@@ -1,23 +1,25 @@
 # Architecture and Decisions
 
-## Current architecture (`main` at `v0.4.0`)
+## Current architecture (`main` at `v0.6.2`)
 
 ~~~text
 src/SupportToolkit/
   Program.cs
   Cli/Commands/
-  Ui/Interactive/
-  Core/{Configuration,CustomerMapping,ErrorHandling,Logging,Modules,
-       MonitoringScope,Reconciliation,Secrets,Ticketing}/
-  Modules/{BackupAggregator,ZendeskBulkDelete}/
-  Providers/{Acronis,BusinessCentral,Zendesk}/
-  Ui/{Interactive,Web}/                         # Web: Blazor Server, loopback only
+  Composition/                 # the only place that reads the mode and maps system names to providers
+  Core/{Configuration,ErrorHandling,Logging,Modules,Secrets,Ticketing,Units}/
+  Domain/{CustomerMapping,MonitoringScope,Reconciliation,Tenants}/
+  Modules/{BackupAggregator,BulkDelete,UsageReport}/
+  Providers/{Acronis,BusinessCentral,Zendesk,          # employer vendors
+             Zammad,OsTicket,Duplicati,Dolibarr}/      # self-hosted lab vendors
+  Ui/{Interactive,Web}/        # Web: Blazor Server, loopback only
 tests/SupportToolkit.Tests/
+lab/                           # docker compose for the lab vendors (Codespaces or WSL)
 ~~~
 
-The host dispatches operational modules through ISupportToolkitModule. Configuration is a host-level concern. Ticketing is a shared capability attached to operational modules, not a separate main-menu module.
+The host dispatches operational modules through ISupportToolkitModule. A profile selects one system per capability (`ticketing`, `backup`, `commercial`), and `Composition/` builds each module from that selection. Configuration is a host-level concern. Ticketing is a shared capability attached to operational modules, not a separate main-menu module.
 
-Providers own external API details; modules own operational workflows; Core owns reusable infrastructure and provider-independent contracts.
+Providers own external API details and their own connection settings; modules own operational workflows; `Domain/` owns shared commercial rules and depends only on Core; Core owns reusable infrastructure and provider-independent contracts. `LayeringTests` enforce these boundaries.
 
 ## Decisions
 
