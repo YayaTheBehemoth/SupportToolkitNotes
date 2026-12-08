@@ -53,6 +53,7 @@ Providers own external API details; modules own operational workflows; Core owns
 | A profile selects its ticketing system in one `ticketing` setting; the older Zendesk settings still load, and `ticketing` wins | Provider-neutral selection without breaking saved configurations | Implemented on `feature/osticket-provider` |
 | For a system without idempotency (osTicket), never retry, and report every unclear outcome as not confirmed | A retry would create a duplicate ticket | Implemented on `feature/osticket-provider` |
 | Prove the provider-agnostic architecture with self-hosted second providers, measured by files changed outside each provider's folder | The architecture, not any vendor, is the point; the measure shows whether the seams hold | Decided November 19; see [[Strategy Checkpoint - 2026-11-20]] |
+| Continuous endpoint availability monitoring (ICMP checks, tray icon, desktop notifications) is not a SupportToolkit module | It needs a resident, continuously running deployment model; SupportToolkit runs commands to completion, and its loopback web UI is not a hosting model. If ever pursued, it is a separate project | Rejected December 8, 2026 |
 
 ## Zendesk destination architecture — 2026-10-13
 
